@@ -1,5 +1,10 @@
 # Changelog
 
+## ContextCon Track 02 support prototype — 2026-11-30
+
+- Add a Codex project workflow and three synthetic Kanyomi tickets for search-first triage, human-approved Meko Cloud memory, cross-session reuse with source citations, and applicability checks on a similar ticket.
+- Validation: local documentation and demo prompt checks passed, along with web lint, six tests and the production build. The development session has no Meko MCP connection. Live write and cross-session retrieval are pending. The demo runs in Codex outside the reader. Web and macOS versions are 0.1.0-beta.1 and 0.1.0-beta.7.
+
 ## macOS automatic furigana preview — 2026-10-16
 
 - Add an opt-in **Auto-generate missing furigana** switch to reading appearance and Settings → Appearance. Generate Japanese readings locally with the macOS tokenizer, align readings to kanji while leaving okurigana plain, and render ruby above horizontal text or beside vertical text. Keep publisher ruby authoritative and preserve original EPUB files.
