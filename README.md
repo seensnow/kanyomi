@@ -18,6 +18,10 @@ Native bilingual EPUB paragraphs automatically use a consistent system fallback 
 
 Version history and validation are recorded in [CHANGELOG.md](CHANGELOG.md). GitHub Actions checks the browser build/tests and the native macOS tests/package.
 
+## ContextCon Track 02 support demo
+
+Run a Kanyomi support agent in a regular Codex chat. It searches your Meko Cloud datapack before answering and saves a reusable resolution after you approve it. The demo uses three fictional tickets about Japanese lookup in airplane mode. See the [setup and copyable prompts](docs/contextcon-track-02.md).
+
 ## Start
 
 Requires Node.js 24 or newer.
