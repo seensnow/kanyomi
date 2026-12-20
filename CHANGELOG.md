@@ -1,5 +1,12 @@
 # Changelog
 
+## Native iPhone preview
+
+- Add an iOS 17+ SwiftUI app with an offline EPUB bookshelf, Files import, a sample book, chapter navigation, adjustable type, horizontal and vertical reading, and saved positions.
+- Share EPUB import and WebKit rendering with macOS. Add mobile viewport and padding options, organize the shared reader's layout styles, and preserve macOS layout defaults. Keep the iPhone library and preferences on-device.
+- Add an unsigned iOS Simulator build to CI and document Xcode installation on a personal iPhone. The iPhone preview is source-only and covers EPUB reading. macOS remains 0.1.0-beta.7.
+- Local checks: all 30 macOS tests pass, including a WebKit regression for restoring an anchor in both mobile writing modes. Xcode project references and scheme, Swift parsing, JavaScript syntax, and existing web lint, six tests and build also pass. iOS build and on-device signing require Xcode. CI and device results are tracked in the PR.
+
 ## macOS automatic furigana preview — 2026-10-16
 
 - Add an opt-in **Auto-generate missing furigana** switch to reading appearance and Settings → Appearance. Generate Japanese readings locally with the macOS tokenizer, align readings to kanji while leaving okurigana plain, and render ruby above horizontal text or beside vertical text. Keep publisher ruby authoritative and preserve original EPUB files.

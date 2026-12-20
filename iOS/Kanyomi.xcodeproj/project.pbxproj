@@ -1,0 +1,346 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+		000000000000000000000003 /* Kanyomi.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			path = Kanyomi.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000003 /* Kanyomi.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* KanyomiApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "KanyomiApp.swift";
+			path = "KanyomiApp.swift";
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 /* KanyomiApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000005 /* KanyomiApp.swift */;
+		};
+		000000000000000000000007 /* LibraryStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "LibraryStore.swift";
+			path = "LibraryStore.swift";
+			sourceTree = "<group>";
+		};
+		000000000000000000000008 /* LibraryStore.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000007 /* LibraryStore.swift */;
+		};
+		000000000000000000000009 /* MobileChapterView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "MobileChapterView.swift";
+			path = "MobileChapterView.swift";
+			sourceTree = "<group>";
+		};
+		00000000000000000000000A /* MobileChapterView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000009 /* MobileChapterView.swift */;
+		};
+		00000000000000000000000B /* ReadingView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "ReadingView.swift";
+			path = "ReadingView.swift";
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C /* ReadingView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000B /* ReadingView.swift */;
+		};
+		00000000000000000000000D /* EPUB.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "EPUB.swift";
+			path = "../macOS/Sources/Kanyomi/EPUB.swift";
+			sourceTree = "<group>";
+		};
+		00000000000000000000000E /* EPUB.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000D /* EPUB.swift */;
+		};
+		00000000000000000000000F /* Models.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "Models.swift";
+			path = "../macOS/Sources/Kanyomi/Models.swift";
+			sourceTree = "<group>";
+		};
+		000000000000000000000010 /* Models.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000F /* Models.swift */;
+		};
+		000000000000000000000011 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = "Assets.xcassets";
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		000000000000000000000012 /* Assets.xcassets */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000011 /* Assets.xcassets */;
+		};
+		000000000000000000000013 /* reader.js */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			name = "reader.js";
+			path = "../macOS/Sources/Kanyomi/Resources/reader.js";
+			sourceTree = "<group>";
+		};
+		000000000000000000000014 /* reader.js */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000013 /* reader.js */;
+		};
+		000000000000000000000015 /* Sample.epub */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			name = "Sample.epub";
+			path = "../macOS/Sources/Kanyomi/Resources/Sample.epub";
+			sourceTree = "<group>";
+		};
+		000000000000000000000016 /* Sample.epub */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000015 /* Sample.epub */;
+		};
+		000000000000000000000017 /* LICENSE */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			name = "LICENSE";
+			path = "../macOS/Vendor/ZIPFoundation/LICENSE";
+			sourceTree = "<group>";
+		};
+		000000000000000000000018 /* LICENSE */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000017 /* LICENSE */;
+		};
+		000000000000000000000019 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000005 /* KanyomiApp.swift */,
+				000000000000000000000007 /* LibraryStore.swift */,
+				000000000000000000000009 /* MobileChapterView.swift */,
+				00000000000000000000000B /* ReadingView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001A /* Shared reader */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000D /* EPUB.swift */,
+				00000000000000000000000F /* Models.swift */,
+			);
+			name = "Shared reader";
+			sourceTree = "<group>";
+		};
+		00000000000000000000001B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000011 /* Assets.xcassets */,
+				000000000000000000000013 /* reader.js */,
+				000000000000000000000015 /* Sample.epub */,
+				000000000000000000000017 /* LICENSE */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001C /* Main group */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000019 /* Sources */,
+				00000000000000000000001A /* Shared reader */,
+				00000000000000000000001B /* Resources */,
+				000000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000000001D /* Native reader package */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../macOS";
+		};
+		00000000000000000000001E /* ZIPFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00000000000000000000001D /* Native reader package */;
+			productName = ZIPFoundation;
+		};
+		00000000000000000000001F /* ZIPFoundation in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 00000000000000000000001E /* ZIPFoundation */;
+		};
+		000000000000000000000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000006 /* KanyomiApp.swift */,
+				000000000000000000000008 /* LibraryStore.swift */,
+				00000000000000000000000A /* MobileChapterView.swift */,
+				00000000000000000000000C /* ReadingView.swift */,
+				00000000000000000000000E /* EPUB.swift */,
+				000000000000000000000010 /* Models.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001F /* ZIPFoundation in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000012 /* Assets.xcassets */,
+				000000000000000000000014 /* reader.js */,
+				000000000000000000000016 /* Sample.epub */,
+				000000000000000000000018 /* LICENSE */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		000000000000000000000025 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000023 /* Debug */,
+				000000000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Kanyomi;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.seensnow.kanyomi.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Kanyomi;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.seensnow.kanyomi.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		000000000000000000000028 /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000026 /* Debug */,
+				000000000000000000000027 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000002 /* Kanyomi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000028 /* Target configurations */;
+			buildPhases = (
+				000000000000000000000020 /* Sources */,
+				000000000000000000000021 /* Frameworks */,
+				000000000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Kanyomi;
+			packageProductDependencies = (
+				00000000000000000000001E /* ZIPFoundation */,
+			);
+			productName = Kanyomi;
+			productReference = 000000000000000000000003 /* Kanyomi.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1640;
+			};
+			buildConfigurationList = 000000000000000000000025 /* Project configurations */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 00000000000000000000001C /* Main group */;
+			packageReferences = (
+				00000000000000000000001D /* Native reader package */,
+			);
+			productRefGroup = 000000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* Kanyomi */,
+			);
+		};
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

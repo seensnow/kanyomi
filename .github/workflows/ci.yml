@@ -33,3 +33,12 @@ jobs:
         with:
           name: Kanyomi-macOS-beta
           path: macOS/dist/Kanyomi-macOS-beta.zip
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native iPhone app
+        run: |
+          xcodebuild -project iOS/Kanyomi.xcodeproj -scheme Kanyomi \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
