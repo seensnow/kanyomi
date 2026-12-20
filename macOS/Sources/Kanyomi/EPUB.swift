@@ -124,12 +124,13 @@ struct EPUBImporter {
 }
 
 struct ReaderHTML {
-    static func prepare(_ html: String) -> String {
+    static func prepare(_ html: String, mobileViewport: Bool = false) -> String {
         // XHTML permits self-closing scripts. In text/html WebKit treats them as an
         // open script and consumes the rest of the chapter, including illustrations.
         let withoutEmptyScripts = html.replacingOccurrences(of: "(?is)<script\\b[^>]*?/\\s*>", with: "", options: .regularExpression)
         let cleaned = withoutEmptyScripts.replacingOccurrences(of: "(?is)<script\\b[^>]*>.*?</script>", with: "", options: .regularExpression).replacingOccurrences(of: "(?is)<meta\\b[^>]*http-equiv[^>]*>", with: "", options: .regularExpression)
-        let policy = "<meta charset=\"UTF-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src file: data:; style-src file: 'unsafe-inline'; font-src file: data:; script-src 'none'; connect-src 'none'; media-src file:; frame-src 'none';\">"
+        let viewport = mobileViewport ? "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" : ""
+        let policy = "<meta charset=\"UTF-8\">\(viewport)<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src file: data:; style-src file: 'unsafe-inline'; font-src file: data:; script-src 'none'; connect-src 'none'; media-src file:; frame-src 'none';\">"
         if cleaned.range(of: "(?i)<head[^>]*>", options: .regularExpression) != nil { return cleaned.replacingOccurrences(of: "(?i)<head[^>]*>", with: "$0\(policy)", options: .regularExpression) }
         return "<html><head>\(policy)</head><body>\(cleaned)</body></html>"
     }

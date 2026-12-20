@@ -3,7 +3,7 @@
   const send = (type, data = {}) => window.webkit.messageHandlers.reader.postMessage({type, ...data});
   const ignored = 'rt,rp,script,style,head,noscript,[aria-hidden="true"]';
   const clean = text => text.replace(/\s/g, '');
-  let nodes = [], total = 0, restoring = false, lastUser = 0, positionTimer;
+  let nodes = [], total = 0, restoring = false, lastUser = 0, positionTimer, restoreTimer, readerPadding = 64;
   function index() {
     nodes = []; total = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement?.closest(ignored) || !clean(n.data) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
@@ -72,7 +72,7 @@
     }
     furiganaBlocks=[];
     index();lastLookup=-1;paintLookup();scrollToOffset(anchor);
-    setTimeout(()=>{restoring=false;position()},180);
+    finishRestoring(180);
   }
   function selectionBaseText(range) {
     const fragment=range.cloneContents();
@@ -138,20 +138,29 @@
   function scrollToOffset(offset) {
     const r=rangeAt(offset); if (!r) return;
     const rect=r.getBoundingClientRect(); const vertical=getComputedStyle(document.body).writingMode.startsWith('vertical');
-    if (vertical) window.scrollBy({left:rect.right-innerWidth+64, behavior:'instant'});
-    else window.scrollBy({top:rect.top-64, behavior:'instant'});
+    if (vertical) window.scrollBy({left:rect.right-innerWidth+readerPadding, behavior:'instant'});
+    else window.scrollBy({top:rect.top-readerPadding, behavior:'instant'});
   }
   function visibleOffset() {
     const vertical=getComputedStyle(document.body).writingMode.startsWith('vertical');
     // Probe the first visible line; fall back to text range rectangles for illustrated pages.
-    const xs=vertical ? [innerWidth-68,innerWidth-100,innerWidth-140,innerWidth/2] : [64,96,140,innerWidth/2];
-    for (const x of xs) for (const y of [68,100,140,200,innerHeight/2]) {
+    const edge=readerPadding+4;
+    const xs=vertical ? [innerWidth-edge,innerWidth-edge-32,innerWidth-edge-72,innerWidth/2] : [readerPadding,readerPadding+32,readerPadding+76,innerWidth/2];
+    for (const x of xs) for (const y of [edge,edge+32,edge+72,edge+132,innerHeight/2]) {
       const r=document.caretRangeFromPoint(x,y); if (r && nodes.some(e=>e.node===r.startContainer)) return offsetOf(r.startContainer,r.startOffset);
     }
     for (const e of nodes) { const r=document.createRange(); r.selectNodeContents(e.node); const box=r.getBoundingClientRect(); if (box.bottom>0 && box.top<innerHeight && box.right>0 && box.left<innerWidth) return e.start; }
     return total;
   }
   function position() { if(restoring) return; send('position',{offset:visibleOffset(),count:total,reading:Date.now()-lastUser<1500}); }
+  function finishRestoring(delay) {
+    clearTimeout(restoreTimer);
+    restoreTimer = setTimeout(() => {
+      restoring = false;
+      position();
+    }, delay);
+  }
+
   function sentenceAt(node, raw) {
     const block=node.parentElement.closest('p,li,div,section') || node.parentElement;
     const text=[...block.childNodes].length ? (()=>{ const w=document.createTreeWalker(block,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest(ignored)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let all='',point=0;while(w.nextNode()){if(w.currentNode===node)point=all.length+raw;all+=w.currentNode.data}return {all,point};})() : {all:node.data,point:raw};
@@ -209,7 +218,7 @@
     lastLookup=offset;lookupHighlight(offset,hit.length);
     send('lookup',{text,sentence:sentenceAt(node,raw),offset,x,y});
   }
-  document.addEventListener('mouseup', e=>{if(e.button!==0 || e.target.closest('a'))return;lastUser=Date.now();lookupAt(e.clientX,e.clientY,true)});
+  document.addEventListener('mouseup', e=>{if(!window.sr.tapLookup || e.button!==0 || e.target.closest('a'))return;lastUser=Date.now();lookupAt(e.clientX,e.clientY,true)});
   document.addEventListener('mousemove', e=>{hover={x:e.clientX,y:e.clientY};if(e.shiftKey && !window.getSelection()?.toString() && !hoverFrame){const scan=()=>{hoverFrame=null;lookupAt(hover.x,hover.y)};hoverFrame=document.visibilityState==='hidden'?setTimeout(scan,0):requestAnimationFrame(scan)}});
   document.addEventListener('keydown', e=>{lastUser=Date.now();send('activity');if(e.key==='Shift'&&hover)lookupAt(hover.x,hover.y);if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key===' '){if(!window.getSelection()?.toString()){e.preventDefault();window.sr.page(e.key==='ArrowLeft'?-1:1)}}});
   document.addEventListener('wheel',()=>{lastUser=Date.now();send('activity')},{passive:true});
@@ -218,10 +227,14 @@
   window.addEventListener('scroll',()=>{paintLookup();clearTimeout(positionTimer);positionTimer=setTimeout(position,160)},{passive:true});
   window.sr={
     scanLength:24,
+    tapLookup:true,
     configure(p){
       restoring=true;
       let style=document.getElementById('sr-style');if(!style){style=document.createElement('style');style.id='sr-style';document.head.append(style)}
       const font=JSON.stringify(p.font);
+      readerPadding=p.padding ?? 64;
+      const margins=readerPadding*2;
+      window.sr.tapLookup=p.tapLookup!==false;
       const fontCSS=paragraphFonts(p.fontFallbacks || [],p.font);
       // Image-only XHTML often uses a 100% SVG inside fixed-size publisher wrappers.
       // Give it a viewport-sized horizontal canvas independent of text preferences.
@@ -229,12 +242,75 @@
       content.querySelectorAll(`${ignored},svg`).forEach(el=>el.remove());
       const illustration=!clean(content.textContent) && document.body.querySelectorAll('img,svg').length===1;
       document.body.classList.toggle('sr-illustration',illustration);
-      style.textContent=`html{background:${p.background}!important;color:${p.foreground}!important}body{writing-mode:${p.vertical?'vertical-rl':'horizontal-tb'}!important;font-family:${font},serif!important;font-size:${p.fontSize}px!important;line-height:${p.lineHeight}!important;background:${p.background}!important;color:${p.foreground}!important;margin:0!important;padding:64px!important;${p.vertical?'height:calc(100vh - 128px);min-width:calc(100vw - 128px);':'max-width:860px;margin-inline:auto!important;min-height:calc(100vh - 128px);'}box-sizing:content-box}p,div,span,li{font-size:inherit}img,svg{max-width: min(100%,calc(100vw - 128px));max-height:calc(100vh - 128px);object-fit:contain}body.sr-illustration{writing-mode:horizontal-tb!important;display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:none!important;min-width:0!important;height:100vh!important;min-height:0!important;margin:0!important;padding:24px!important;box-sizing:border-box!important;overflow:hidden}body.sr-illustration :is(div,p,section,figure,a){display:contents!important}body.sr-illustration :is(img,svg){display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}ruby[data-sr-auto-ruby]{ruby-position:over;ruby-align:center}ruby[data-sr-auto-ruby]>rt{font-size:.5em;line-height:1.2;font-weight:normal}rt{${p.showRuby?'':'visibility:hidden;'}}::selection{background:#c77c5c66}a{color:inherit}::highlight(sr-lookup){background:#c77c5c88;color:inherit}mark.sr-highlight{background:#c77c5c70;color:inherit}${fontCSS}${p.customCSS||''}`;
-      window.sr.scanLength=p.scanLength;setTimeout(()=>{restoring=false;position()},180);
+      const layout = p.vertical
+        ? `height:calc(100vh - ${margins}px);min-width:calc(100vw - ${margins}px);`
+        : `max-width:860px;margin-inline:auto!important;min-height:calc(100vh - ${margins}px);`;
+      style.textContent = `
+        html, body {
+          background:${p.background}!important;
+          color:${p.foreground}!important;
+        }
+        body {
+          writing-mode:${p.vertical ? 'vertical-rl' : 'horizontal-tb'}!important;
+          font-family:${font},serif!important;
+          font-size:${p.fontSize}px!important;
+          line-height:${p.lineHeight}!important;
+          margin:0!important;
+          padding:${readerPadding}px!important;
+          box-sizing:content-box;
+          ${layout}
+        }
+        p, div, span, li { font-size:inherit; }
+        img, svg {
+          max-width:min(100%,calc(100vw - ${margins}px));
+          max-height:calc(100vh - ${margins}px);
+          object-fit:contain;
+        }
+        body.sr-illustration {
+          writing-mode:horizontal-tb!important;
+          display:flex!important;
+          align-items:center;
+          justify-content:center;
+          width:100%!important;
+          max-width:none!important;
+          min-width:0!important;
+          height:100vh!important;
+          min-height:0!important;
+          margin:0!important;
+          padding:24px!important;
+          box-sizing:border-box!important;
+          overflow:hidden;
+        }
+        body.sr-illustration :is(div,p,section,figure,a) { display:contents!important; }
+        body.sr-illustration :is(img,svg) {
+          display:block!important;
+          width:100%!important;
+          height:100%!important;
+          max-width:100%!important;
+          max-height:100%!important;
+          object-fit:contain!important;
+        }
+        ruby[data-sr-auto-ruby] { ruby-position:over;ruby-align:center; }
+        ruby[data-sr-auto-ruby]>rt { font-size:.5em;line-height:1.2;font-weight:normal; }
+        rt { ${p.showRuby ? '' : 'visibility:hidden;'} }
+        ::selection { background:#c77c5c66; }
+        a { color:inherit; }
+        ::highlight(sr-lookup) { background:#c77c5c88;color:inherit; }
+        mark.sr-highlight { background:#c77c5c70;color:inherit; }
+        ${fontCSS}
+        ${p.customCSS || ''}
+      `;
+      window.sr.scanLength=p.scanLength;finishRestoring(180);
       furiganaChapter=p.chapterKey || '';
       requestFurigana(p.autoFurigana===true && p.showRuby!==false);
     },
-    restore(offset,fragment){restoring=true;requestAnimationFrame(()=>{if(fragment){document.getElementById(fragment)?.scrollIntoView()}else if(document.body.classList.contains('sr-illustration')) window.scrollTo(0,0);else scrollToOffset(offset);setTimeout(()=>{restoring=false;position()},300)})},
+    restore(offset, fragment) {
+      restoring = true;
+      if (fragment) document.getElementById(fragment)?.scrollIntoView();
+      else if (document.body.classList.contains('sr-illustration')) window.scrollTo(0, 0);
+      else scrollToOffset(offset);
+      finishRestoring(300);
+    },
     page(direction){lastUser=Date.now();const vertical=getComputedStyle(document.body).writingMode.startsWith('vertical');window.scrollBy({left:vertical?-direction*(innerWidth-96):0,top:vertical?0:direction*(innerHeight-96),behavior:'smooth'})},
     lookupHighlight,
     applyFurigana,

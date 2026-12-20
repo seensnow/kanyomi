@@ -1,5 +1,7 @@
 # Hoshi feature comparison and beta verification
 
+This table covers macOS 0.1.0-beta.7. The [native iPhone preview](../iOS/README.md) shares the EPUB importer and reader renderer and has its own local library.
+
 Reference: Hoshi Reader README plus reader, settings, sync and Sasayaki source inspected on 2026-10-04.
 
 | Capability | macOS beta | Verification / limits |

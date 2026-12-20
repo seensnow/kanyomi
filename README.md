@@ -6,6 +6,10 @@ The app mark is the Japanese kanji **簡**. The display and internal project nam
 
 A local-first EPUB reader for the browser. Import books into this browser, or link an EPUB folder where the File System Access API is supported. Books and imported dictionaries are stored in IndexedDB; appearance and Anki settings are stored in localStorage.
 
+## Native iPhone preview
+
+Kanyomi for iPhone offers local EPUB import, a bookshelf, chapter navigation, horizontal and vertical reading, and saved reading positions on iOS 17+. See [how to install on your iPhone](iOS/README.md).
+
 ## Native macOS beta
 
 The native macOS 0.1.0-beta.7 adds compact Hoshi-inspired dictionary layouts with grouped sources, inline synonyms and name-type tags, alongside an English / 简体中文 / system interface selector in Settings → Appearance and continuous vertical scrolling through all dictionary matches with an explicit mining selection. Vocabulary supports manual word entry and visible per-word deletion, alongside reader lookup saving and TSV export. Saved words no longer retain or display per-word Anki status. Dictionary recommendations contain compatible Yomitan downloads.
