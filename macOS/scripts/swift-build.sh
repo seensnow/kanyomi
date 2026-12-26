@@ -31,6 +31,12 @@ pathlib.Path(os.environ['SR_OVERLAY']).write_text(json.dumps({'version':0,'roots
 PY_OVERLAY
 TASK_COMMAND="${1:-build}"
 if [ "$#" -gt 0 ]; then shift; fi
+# Full Xcode supplies Testing macros. Its Swift Build driver rejects our CLT
+# wrapper, and packaging expects the architecture-specific SwiftPM layout.
+if [[ "$SR_SWIFTC" == *.xctoolchain/usr/bin/swiftc ]]; then
+    unset SWIFT_EXEC
+    exec swift "$TASK_COMMAND" --build-system native --package-path "$TASK_ROOT" "$@"
+fi
 if [ "$TASK_COMMAND" = "test" ]; then
     TASK_FRAMEWORKS="$(xcrun --find swiftc | sed 's|/usr/bin/swiftc$|/Library/Developer/Frameworks|')"
     set -- --disable-xctest -Xswiftc -F -Xswiftc "$TASK_FRAMEWORKS" -Xlinker -rpath -Xlinker "$TASK_FRAMEWORKS" "$@"
