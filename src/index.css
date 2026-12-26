@@ -25,12 +25,23 @@ button {
 }
 
 .app-shell {
+  --canvas: #f7f4eb;
+  --ink: #262b29;
+  --quiet: #65655d;
+  --rule: #d4cfc1;
+  --seal: #a63829;
+  --book-type: Georgia, "Yu Mincho", "Songti SC", serif;
   min-height: 100vh;
+  color: var(--ink);
+  background: var(--canvas);
 }
 
 .app-dark {
-  color: #f3efed;
-  background: #1b1b1b;
+  --canvas: #1b1d1d;
+  --ink: #f7f0db;
+  --quiet: #bab7aa;
+  --rule: #444741;
+  color-scheme: dark;
 }
 
 .top-bar {
@@ -42,54 +53,43 @@ button {
   justify-content: space-between;
   height: 72px;
   padding: 0 40px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid #f3efed;
-  box-shadow: 0 2px 12px rgba(36, 49, 68, 0.06);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--rule);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 0;
   background: transparent;
   border: 0;
   cursor: pointer;
-}
-
-.brand {
-  color: #c77c5c;
-  font-size: 20px;
-  font-weight: 750;
+  font: 24px var(--book-type);
 }
 
 .brand-mark {
   display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  color: #c77c5c;
-  background: #252525;
-  border-radius: 11px;
+  background: var(--seal);
+  border-radius: 3px;
 }
 
 .brand-mark img {
   width: 36px;
   height: 36px;
-  object-fit: contain;
+  filter: brightness(0) invert(96%);
 }
 
 .global-theme-button {
   padding: 9px 14px;
-  color: #c77c5c;
-  font-weight: 700;
-  background: #f3efed;
-  border: 1px solid #f3efed;
-  border-radius: 9px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
   cursor: pointer;
 }
 
-.app-dark .global-theme-button,
+
 .app-dark .reader-tool-button,
 .app-dark .back-button,
 .app-dark .reader-setting-options button,
@@ -110,43 +110,10 @@ button {
   border-color: #a99e98;
 }
 
-.app-dark .top-bar {
-  background: rgba(37, 37, 37, 0.97);
-  border-bottom-color: #3f3f3f;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-}
-
-.app-dark .library-toolbar {
-  border-bottom-color: #3f3f3f;
-}
-
-.app-dark .library-toolbar h1,
-.app-dark .card-title,
-.app-dark .empty-library h2 {
-  color: #f3efed;
-}
-
-.app-dark .library-summary,
-.app-dark .compatibility-note,
-.app-dark .card-date,
-.app-dark .empty-library {
-  color: #f6eae4;
-}
-
 .app-dark .library-search {
-  color: #f3efed;
-  background: #2a2a2a;
-  border-color: #4d4d4d;
-}
-
-.app-dark .book-cover-image {
-  background: #2a2a2a;
-}
-
-.app-dark .empty-book {
-  color: #f6eae4;
-  background: #2a2a2a;
-  border-color: #3f3f3f;
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--rule);
 }
 
 .library-page {
@@ -161,27 +128,18 @@ button {
   justify-content: space-between;
   gap: 32px;
   padding-bottom: 28px;
-  border-bottom: 1px solid #e8e5e2;
-}
-
-.eyebrow {
-  margin: 0 0 8px;
-  color: #c77c5c;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--rule);
 }
 
 .library-toolbar h1 {
   margin: 0;
-  color: #2a2a2a;
-  font-size: clamp(30px, 4vw, 44px);
-  line-height: 1.1;
+  font: clamp(34px, 4vw, 44px)/1.1 var(--book-type);
 }
 
 .library-summary {
-  margin: 12px 0 0;
-  color: #a99e98;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--quiet);
 }
 
 .library-actions {
@@ -193,9 +151,9 @@ button {
 .library-search {
   width: 240px;
   padding: 12px 14px;
-  background: white;
-  border: 1px solid #e8e5e2;
-  border-radius: 12px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
   outline: none;
 }
 
@@ -211,20 +169,19 @@ button {
   justify-content: center;
   gap: 7px;
   padding: 12px 18px;
-  font-weight: 700;
+  font-weight: 550;
   border: 0;
-  border-radius: 999px;
+  border-radius: 5px;
   cursor: pointer;
 }
 
 .import-button {
   color: white;
-  background: #c77c5c;
-  box-shadow: 0 8px 20px rgba(255, 122, 61, 0.22);
+  background: var(--seal);
 }
 
 .import-button:hover {
-  background: #b66b4d;
+  background: #852e21;
 }
 
 .import-button.is-busy {
@@ -242,25 +199,17 @@ button {
 }
 
 .folder-button {
-  color: #c77c5c;
-  background: #f3efed;
-  border: 1px solid #f3efed;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
 }
 
-.folder-button:hover:not(:disabled) {
-  background: #f3efed;
-}
-
-.folder-button:disabled {
-  color: #a99e98;
-  background: #f3efed;
-  border-color: #e8e5e2;
-  cursor: not-allowed;
-}
+.folder-button:hover:not(:disabled) { border-color: currentColor; }
+.folder-button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .compatibility-note {
   margin: 18px 0 0;
-  color: #645a55;
+  color: var(--quiet);
   font-size: 14px;
 }
 
@@ -319,69 +268,63 @@ button {
 
 .book-cover {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  padding: 22px;
+  display: block;
+  aspect-ratio: 7 / 10;
   overflow: hidden;
-  color: white;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.3), transparent 26%),
-    linear-gradient(145deg, #c77c5c, #c77c5c 62%, #645a55);
-  border-radius: 5px 14px 14px 5px;
-  box-shadow: 0 16px 28px rgba(31, 52, 93, 0.2);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  color: #f7f0db;
+  border-radius: 2px;
+  box-shadow: 0 3px 7px #17151026;
 }
 
-.book-cover::before {
-  position: absolute;
-  inset: 0 auto 0 9px;
-  width: 2px;
-  content: "";
-  background: rgba(255, 255, 255, 0.24);
+.cloth-cover {
+  display: flow-root;
+  height: 100%;
+  container-type: inline-size;
+  background: #2b454d url("/river-hills.svg") center bottom / contain no-repeat;
 }
 
-.book-open-button:hover .book-cover {
-  transform: translateY(-5px);
-  box-shadow: 0 22px 34px rgba(31, 52, 93, 0.28);
-}
+.cloth-1 { background-color: #4a4f3b; }
+.cloth-2 { background-color: #573836; }
 
-.file-type {
-  position: relative;
-  z-index: 2;
-  align-self: flex-start;
-  padding: 4px 8px;
-  font-size: 11px;
-  font-weight: 800;
+.title-slip {
+  display: block;
+  writing-mode: vertical-rl;
+  margin: 10% 14% 0 auto;
+  padding: 6% 3%;
+  color: #262b29;
+  background: #f7f0db;
+  font: 12cqw/1.15 var(--book-type);
   letter-spacing: 0.1em;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 999px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  box-shadow: inset 0 0 0 2px #f7f0db, inset 0 0 0 3px #a49b83;
 }
 
 .cover-title {
-  position: relative;
-  z-index: 1;
   display: -webkit-box;
+  margin: 12% 10%;
   overflow: hidden;
-  font-size: clamp(18px, 2vw, 25px);
-  font-weight: 800;
-  line-height: 1.15;
+  overflow-wrap: anywhere;
+  font: min(10cqw, 23px)/1.3 var(--book-type);
+  text-align: center;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 4;
+}
+
+.cloth-cover::before {
+  position: absolute;
+  inset: 0 auto 0 5%;
+  width: 1px;
+  content: "";
+  background: #f7f0db55;
 }
 
 .book-cover-image {
+  display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 8px;
   object-fit: contain;
-  background: #f3efed;
+  background: var(--canvas);
 }
 
 .card-title,
@@ -393,9 +336,7 @@ button {
 .card-title {
   margin-top: 16px;
   overflow: hidden;
-  color: #333333;
-  font-size: 16px;
-  font-weight: 750;
+  font: 18px var(--book-type);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -403,58 +344,43 @@ button {
 .card-date {
   margin-top: 6px;
   overflow: hidden;
-  color: #a99e98;
+  color: var(--quiet);
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .source-badge {
-  width: fit-content;
   margin-top: 8px;
-  padding: 3px 8px;
-  color: #645a55;
-  font-size: 11px;
-  font-weight: 750;
-  background: #f3efed;
-  border-radius: 999px;
-}
-
-.source-badge.linked {
-  color: #c77c5c;
-  background: #f3efed;
+  font-size: 12px;
+  color: var(--quiet);
 }
 
 .empty-library {
   display: grid;
-  min-height: 420px;
+  min-height: 390px;
   place-items: center;
   align-content: center;
-  color: #a99e98;
+  color: var(--quiet);
   text-align: center;
 }
 
 .empty-library h2 {
-  margin: 22px 0 0;
-  color: #434343;
+  margin: 24px 0 0;
+  color: var(--ink);
+  font: 28px var(--book-type);
 }
 
-.empty-library p {
-  margin: 8px 0 0;
-}
+.empty-library p { margin: 8px 0 0; }
 
 .empty-book {
-  display: grid;
-  width: 120px;
-  height: 156px;
-  place-items: center;
-  color: #a99e98;
-  font-size: 14px;
-  font-weight: 800;
-  background: white;
-  border: 1px solid #e8e5e2;
-  border-radius: 3px 9px 9px 3px;
-  box-shadow: 0 14px 28px rgba(42, 60, 89, 0.12);
+  width: 200px;
+  aspect-ratio: 200 / 90;
+  background: #2b454d url("/river-hills.svg") center / contain no-repeat;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .library-toolbar { flex-direction: column; align-items: start; }
 }
 
 .reader-page {
@@ -527,11 +453,10 @@ input:focus-visible {
 .reader-tool-button,
 .anki-test-button {
   padding: 9px 13px;
-  color: #c77c5c;
-  font-weight: 700;
-  background: #f3efed;
-  border: 1px solid #f3efed;
-  border-radius: 9px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
   cursor: pointer;
 }
 
@@ -615,11 +540,10 @@ input:focus-visible {
   justify-content: center;
   min-height: 36px;
   padding: 8px 12px;
-  color: #c77c5c;
-  font-weight: 700;
-  background: #f3efed;
-  border: 1px solid #f3efed;
-  border-radius: 9px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
   cursor: pointer;
 }
 
@@ -921,13 +845,12 @@ input:focus-visible {
 }
 
 /* Black and burnt-orange chrome, including panels rendered outside the EPUB. */
-.app-dark { color: #e8e5e2; background: #252525; color-scheme: dark; }
-.app-dark .brand, .app-dark .dictionary-label, .app-dark .library-toolbar h1,
+.app-dark .dictionary-label,
 .app-dark .chapter-badge { color: #e3a07d; }
 .app-dark .dictionary-panel, .app-dark .anki-settings-panel,
 .app-dark .reader-settings-panel, .app-dark .chapter-menu,
 .app-dark .epub-viewer { background: #303030; border-color: #48413d; }
-.app-dark .sentence-context, .app-dark .global-theme-button,
+.app-dark .sentence-context,
 .app-dark .reader-tool-button, .app-dark .back-button,
 .app-dark .reader-setting-options button, .app-dark .dictionary-import-button,
 .app-dark .anki-test-button { color: #e3a07d; background: #3c302a; border-color: #645047; }

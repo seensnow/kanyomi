@@ -1,5 +1,7 @@
 # Kanyomi beta
 
+The [Kanyomi design guide](DESIGN.md) covers the web, Mac and iPhone libraries. Books without cover art get a landscape binding with vertical slips for short Han or kana titles. EPUB files and reader settings are unchanged.
+
 Repository: [seensnow/kanyomi](https://github.com/seensnow/kanyomi) (public). The main branch requires pull requests, passing `web` and `macos` CI checks against the current base, and resolved review conversations. These rules include administrators; force pushes and branch deletion are disabled.
 
 The app mark is the Japanese kanji **簡**. The display and internal project name is **Kanyomi**.

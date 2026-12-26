@@ -1,5 +1,7 @@
 # Hoshi feature comparison and beta verification
 
+The library uses the [Kanyomi paper and ink design](../DESIGN.md) with a dark canvas, serif titles, uncropped cover art and illustrated bindings for books without covers. Reading themes remain independent.
+
 This table covers macOS 0.1.0-beta.7. The [native iPhone preview](../iOS/README.md) shares the EPUB importer and reader renderer and has its own local library.
 
 Reference: Hoshi Reader README plus reader, settings, sync and Sasayaki source inspected on 2026-10-04.

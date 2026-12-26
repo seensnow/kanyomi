@@ -332,10 +332,9 @@ function App() {
         <main className="library-page">
           <section className="library-toolbar">
             <div>
-              <p className="eyebrow">MY LIBRARY</p>
-              <h1>Your books</h1>
+              <h1>Library</h1>
               <p className="library-summary">
-                Linked books stay in their folder; imported books stay privately in this browser.
+                {books.length === 1 ? '1 book' : `${books.length} books`} · Stored locally
               </p>
             </div>
 
@@ -343,6 +342,7 @@ function App() {
               <input
                 className="library-search"
                 type="search"
+                aria-label="Search your library"
                 placeholder="Search your library"
                 value={searchText}
                 onChange={(event) => setSearchText(event.target.value)}
@@ -356,7 +356,7 @@ function App() {
                   : 'Not supported in this browser; use Import EPUB'}
                 onClick={handleOpenFolder}
               >
-                <span>⌁</span> {isScanning ? 'Scanning…' : 'Open Folder'}
+                {isScanning ? 'Scanning…' : 'Open Folder'}
               </button>
               <button
                 className={`import-button ${isImporting ? 'is-busy' : ''}`}
@@ -389,7 +389,7 @@ function App() {
             <p className="empty-library">Loading your library…</p>
           ) : filteredBooks.length === 0 ? (
             <div className="empty-library">
-              <div className="empty-book">EPUB</div>
+              <div className="empty-book" aria-hidden="true" />
               <h2>{books.length === 0 ? 'Your library is empty' : 'No books found'}</h2>
               <p>
                 {books.length === 0
@@ -409,7 +409,6 @@ function App() {
                     onClick={() => handleOpenBook(book)}
                   >
                   <span className="book-cover">
-                    <span className="file-type">EPUB</span>
                     <BookCover title={book.title} cover={book.cover} />
                   </span>
                   <span className="card-title">{book.title}</span>

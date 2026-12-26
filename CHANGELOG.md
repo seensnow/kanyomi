@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Library design
+
+- Refresh the web, Mac and iPhone shelves with serif titles, a vermilion seal and landscape bindings for missing cover art. Short Han and kana titles use vertical slips. Keep EPUB contents, reading preferences and version labels unchanged.
+- Use the native SwiftPM layout with full Xcode to avoid the custom compiler wrapper and resolve Testing macros. Swift 6.4 warns this backend is deprecated.
+- Local validation passed on Xcode 27.3 with 30 Mac tests, Mac release packaging and an unsigned iOS Simulator build. Web lint, six tests and build passed. Checked both web themes with sample metadata and tested six widths from 320 to 1120 px in Chrome. No physical iPhone test or store submission.
+
 ## Native iPhone preview
 
 - Add an iOS 17+ SwiftUI app with an offline EPUB bookshelf, Files import, a sample book, chapter navigation, adjustable type, horizontal and vertical reading, and saved positions.

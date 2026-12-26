@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 @main
 struct KanyomiApp: App {
     @StateObject private var library = LibraryStore()
-    private let accent = Color(red: 0.78, green: 0.49, blue: 0.36)
+    private let accent = BookDesign.vermilion
 
     var body: some Scene {
         WindowGroup {
@@ -28,7 +28,8 @@ struct LibraryView: View {
             Group {
                 if library.books.isEmpty {
                     ContentUnavailableView {
-                        Label("书架", systemImage: "books.vertical")
+                        RiverHills().frame(width: 176)
+                        Text("书架").font(.system(.title2, design: .serif))
                     } description: {
                         Text("从「文件」导入 EPUB，在手机上离线阅读。")
                     } actions: {
@@ -42,24 +43,37 @@ struct LibraryView: View {
                             HStack(spacing: 14) {
                                 cover(book)
                                 VStack(alignment: .leading, spacing: 5) {
-                                    Text(book.title).font(.headline)
+                                    Text(book.title).font(.system(.headline, design: .serif)).foregroundStyle(BookDesign.paper)
                                     Text(book.author).font(.subheadline).foregroundStyle(.secondary)
                                     Text(book.progress, format: .percent.precision(.fractionLength(0)))
                                         .font(.caption).monospacedDigit().foregroundStyle(.secondary)
                                 }
                             }
-                            .padding(.vertical, 4)
+                            .padding(.vertical, 9)
                         }
+                        .listRowBackground(Color.clear)
                         .swipeActions {
                             Button("移除", role: .destructive) { pendingRemoval = book }
                         }
                     }
+                    .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(BookDesign.ink.ignoresSafeArea())
             .disabled(library.importing)
             .overlay { if library.importing { ProgressView("正在导入…").padding().background(.regularMaterial, in: .rect(cornerRadius: 12)) } }
-            .navigationTitle("Kanyomi")
+            .navigationTitle("书架")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: 8) {
+                        Text("簡").font(.system(.body, design: .serif)).padding(3)
+                            .background(BookDesign.seal, in: .rect(cornerRadius: 3)).accessibilityHidden(true)
+                        Text("Kanyomi").font(.system(.headline, design: .serif))
+                    }.foregroundStyle(BookDesign.paper)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { importing = true } label: { Label("导入 EPUB", systemImage: "plus") }
                         .disabled(library.importing)
@@ -88,12 +102,11 @@ struct LibraryView: View {
             if let path = book.cover, let image = UIImage(contentsOfFile: library.content(for: book).appending(path: path).path) {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
-                Image(systemName: "book.closed").frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.quaternary)
+                ClothCover(title: book.title, miniature: true)
             }
         }
-        .frame(width: 44, height: 62)
-        .clipShape(.rect(cornerRadius: 5))
+        .frame(width: 56, height: 80)
+        .clipShape(.rect(cornerRadius: 2))
         .accessibilityHidden(true)
     }
 

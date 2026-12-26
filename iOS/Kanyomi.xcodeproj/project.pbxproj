@@ -74,6 +74,17 @@
 			isa = PBXBuildFile;
 			fileRef = 00000000000000000000000D /* EPUB.swift */;
 		};
+		B00000000000000000000001 /* BookDesign.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "BookDesign.swift";
+			path = "../macOS/Sources/Kanyomi/BookDesign.swift";
+			sourceTree = "<group>";
+		};
+		B00000000000000000000002 /* BookDesign.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B00000000000000000000001 /* BookDesign.swift */;
+		};
 		00000000000000000000000F /* Models.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -145,6 +156,7 @@
 			children = (
 				00000000000000000000000D /* EPUB.swift */,
 				00000000000000000000000F /* Models.swift */,
+				B00000000000000000000001 /* BookDesign.swift */,
 			);
 			name = "Shared reader";
 			sourceTree = "<group>";
@@ -193,6 +205,7 @@
 				00000000000000000000000C /* ReadingView.swift */,
 				00000000000000000000000E /* EPUB.swift */,
 				000000000000000000000010 /* Models.swift */,
+				B00000000000000000000002 /* BookDesign.swift */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
