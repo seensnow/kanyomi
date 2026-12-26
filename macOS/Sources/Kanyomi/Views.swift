@@ -12,7 +12,7 @@ struct MainView: View {
         let _ = interfaceLocale
         NavigationSplitView {
             VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 10) { Image(nsImage: BrandMark.image).resizable().scaledToFit().frame(width: 40, height: 40).foregroundStyle(accent).accessibilityHidden(true); VStack(alignment: .leading) { Text("Kanyomi").font(.headline); Text("macOS · beta 7").font(.caption).foregroundStyle(.secondary) } }.padding(20)
+                HStack(spacing: 10) { Image(nsImage: BrandMark.image).resizable().scaledToFit().frame(width: 36, height: 36).foregroundStyle(BookDesign.paper).background(BookDesign.seal, in: RoundedRectangle(cornerRadius: 3)).accessibilityHidden(true); VStack(alignment: .leading) { Text("Kanyomi").font(.system(size: 20, weight: .medium, design: .serif)); Text("macOS · beta 7").font(.caption).foregroundStyle(.secondary) } }.padding(20)
                 List {
                     navigationItem("Library", icon: "books.vertical", section: "Library")
                     navigationItem("Dictionary", icon: "character.book.closed", section: "Dictionary")
@@ -77,19 +77,44 @@ struct LibraryView: View {
     var body: some View {
         let _ = interfaceLocale
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) { VStack(alignment: .leading, spacing: 8) { Text(store.selectedShelf.isEmpty ? L("Your reading room") : store.selectedShelf).font(.system(size: 32, weight: .medium, design: .serif)); Text(L("%d books · A little Japanese, every day.", store.filteredBooks.count)).foregroundStyle(.secondary) }; Spacer(); Button { store.pickBooks() } label: { Label(L("Import EPUB"), systemImage: "plus") }.buttonStyle(.borderedProminent).disabled(store.busy != nil) }.padding(30)
-            HStack { Image(systemName: "magnifyingglass").foregroundStyle(.secondary); TextField(L("Search title or author"), text: $store.librarySearch).textFieldStyle(.plain); Spacer(); Picker(L("Sort"), selection: $store.sortByTitle) { Text(L("Recently read")).tag(false); Text(L("Title")).tag(true) }.frame(width: 190) }.padding(.horizontal, 30).padding(.bottom, 20)
-            Divider()
+            HStack(spacing: 16) {
+                Text(store.selectedShelf.isEmpty ? L("Library") : store.selectedShelf)
+                    .font(.system(size: 34, design: .serif))
+                    .foregroundStyle(BookDesign.paper).lineLimit(1)
+                Text(L("%d books", store.filteredBooks.count))
+                    .monospacedDigit().foregroundStyle(.secondary)
+                Spacer()
+                Button { store.pickBooks() } label: { Label(L("Import EPUB"), systemImage: "plus") }
+                    .buttonStyle(.borderedProminent).tint(BookDesign.seal)
+                    .controlSize(.large).disabled(store.busy != nil)
+            }.padding(.horizontal, 32).padding(.top, 30)
             if store.state.books.isEmpty {
-                ContentUnavailableView { Label(L("Make room for a good book"), systemImage: "book.closed") } description: { Text(L("Import a Japanese EPUB, add your Yomitan dictionaries, and start reading.\nYour library lives on this Mac.")) } actions: { Button(L("Import EPUB…")) { store.pickBooks() }.buttonStyle(.borderedProminent); Button(L("Try sample book & dictionary")) { store.loadSample() } }
+                ContentUnavailableView {
+                    RiverHills().frame(width: 210)
+                    Text(L("Make room for a good book")).font(.system(.title, design: .serif))
+                } description: {
+                    Text(L("Import a Japanese EPUB, add your Yomitan dictionaries, and start reading.\nYour library lives on this Mac."))
+                } actions: {
+                    Button(L("Try sample book & dictionary")) { store.loadSample() }
+                }
             } else {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField(L("Search title or author"), text: $store.librarySearch).textFieldStyle(.plain)
+                    Spacer()
+                    Picker(L("Sort"), selection: $store.sortByTitle) {
+                        Text(L("Recently read")).tag(false)
+                        Text(L("Title")).tag(true)
+                    }.frame(width: 190)
+                }.padding(.horizontal, 32).padding(.vertical, 18)
+                Divider().padding(.horizontal, 32)
                 ScrollView {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 180, maximum: 240), spacing: 28)], alignment: .leading, spacing: 30) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 180, maximum: 240), spacing: 32)], alignment: .leading, spacing: 36) {
                         ForEach(store.filteredBooks) { book in BookTile(book: book) }
-                    }.padding(30)
+                    }.padding(32)
                 }
             }
-        }.background(Color(nsColor: .windowBackgroundColor)).navigationTitle(L("Library"))
+        }.background(BookDesign.ink).navigationTitle(L("Library"))
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
             for provider in providers { _ = provider.loadObject(ofClass: URL.self) { url, _ in if let url { Task { @MainActor in store.importBooks([url]) } } } }; return true
         }
@@ -104,13 +129,16 @@ struct BookTile: View {
         Button { store.openBook(book.id) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 8).fill(Color(white: 0.22).gradient)
-                    if let cover = book.cover, let image = NSImage(contentsOf: store.root.appendingPathComponent("Books/\(book.id)/Content/\(cover)")) { GeometryReader { geometry in
-                        Image(nsImage: image).resizable().scaledToFill().frame(width: geometry.size.width, height: geometry.size.height).clipped()
-                    } }
-                    else { VStack(spacing: 18) { Image(systemName: "sparkle").font(.largeTitle); Text(book.title).font(.system(size: 24, design: .serif)).multilineTextAlignment(.center); Text(book.author).font(.caption) }.foregroundStyle(Color(white: 0.90)).padding(20) }
-                }.aspectRatio(0.7, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 8)).shadow(color: .black.opacity(0.08), radius: 8, y: 4)
-                Text(book.title).font(.headline).lineLimit(2).frame(height: 38, alignment: .topLeading)
+                    if let cover = book.cover, let image = NSImage(contentsOf: store.root.appendingPathComponent("Books/\(book.id)/Content/\(cover)")) {
+                        Image(nsImage: image).resizable().scaledToFit()
+                    } else {
+                        ClothCover(title: book.title)
+                    }
+                }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom).aspectRatio(0.7, contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: 2))
+                    .shadow(color: .black.opacity(0.22), radius: 4, y: 3)
+                Text(book.title).font(.system(size: 16, weight: .medium, design: .serif))
+                    .foregroundStyle(BookDesign.paper).lineLimit(2).frame(height: 42, alignment: .topLeading)
                 Text(book.author).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 HStack { ProgressView(value: max(0, min(1, book.progress))).tint(accent); Text("\(Int(book.progress * 100))%").font(.caption2).foregroundStyle(.secondary) }
             }.contentShape(Rectangle())

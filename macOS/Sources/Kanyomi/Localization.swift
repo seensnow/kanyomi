@@ -20,7 +20,7 @@ enum AppLanguage {
         "Source": "来源",
         "Search vocabulary": "搜索生词",
         "Bookshelves": "书架",
-        "%d books · A little Japanese, every day.": "%d 本书 · 每天读一点日语。",
+        "%d books": "%d 本书",
         "Daily reading goal: %d minutes": "每日阅读目标：%d 分钟",
         "Dictionary scan length: %d": "词典扫描长度：%d",
         "Fields: ": "字段：",
