@@ -1,6 +1,11 @@
 import Foundation
 
 struct GlossaryDocument {
+    static func sourceLabel(_ source: String) -> String {
+        let name = source.replacingOccurrences(of: #"\s*\[\d{4}-\d{2}-\d{2}\]$"#, with: "", options: .regularExpression)
+        return name.isEmpty ? source : name
+    }
+
     static func matches(_ words: [WordResult]) -> String {
         words.enumerated().map { index, word in
             let reading = word.reading == word.expression ? "" : "<span class=\"match-reading\">" + escapeHTML(word.reading) + "</span>"
@@ -31,7 +36,8 @@ struct GlossaryDocument {
                 return "<li data-glossary-index=\"\(index)\"><div class=\"glossary-tags\">\(labels)</div><div class=\"yomitan-glossary\">\(glossary.html)</div></li>"
             }.joined()
             let single = glossaries.count == 1 ? " single-definition" : ""
-            output += "<details class=\"dictionary-card\" data-dictionary=\"\(escapeHTML(source))\" open><summary>\(escapeHTML(source))</summary><div class=\"definition-content\"><ol class=\"definition-list\(single)\">\(rows)</ol></div></details>"
+            let open = sources.first == DictionaryEngine.chineseTitle && source != sources.first ? "" : " open"
+            output += "<details class=\"dictionary-card\" data-dictionary=\"\(escapeHTML(source))\"\(open)><summary>\(escapeHTML(sourceLabel(source)))</summary><div class=\"definition-content\"><ol class=\"definition-list\(single)\">\(rows)</ol></div></details>"
         }
         return output
     }

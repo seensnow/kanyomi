@@ -15,7 +15,7 @@ An independent native Japanese EPUB reader inspired by Hoshi Reader. SwiftUI and
 - Beta 5 adds Settings → Appearance → Interface language (Follow system, English, 简体中文). The choice persists across launches; imported book and dictionary text keep their source language. Provider errors and some technical status messages retain their original language.
 - All lookup matches now appear in one vertical scrolling document. Choose “Use for mining” on a result, or select definition text within it, to target that word for audio, saving and Anki. Selecting a result keeps the scroll position and expanded cards.
 
-- Beta 3 brings colored dictionary source cards, part-of-speech tags, inline ruby examples and pitch graphs when available. Listen plays the configured audio source with Japanese speech fallback; Japanese voice reads aloud directly.
+- Beta 3 brings colored dictionary source cards, part-of-speech tags, inline ruby examples and pitch graphs when available. Listen plays the configured audio source with Japanese speech fallback.
 
 - Dictionary management stays within the window and scrolls when needed; headers, download links and import controls stay visible.
 - Packaging retains only `dist/Kanyomi.app`, with a visible beta 7 version label. Distribution staging uses a temporary folder that is removed after creating the ZIP.
@@ -26,7 +26,11 @@ An independent native Japanese EPUB reader inspired by Hoshi Reader. SwiftUI and
 
 ## Japanese–Chinese dictionaries
 
-The machine-translated Jitendex Chinese download recommendation has been removed. The [publisher-backed Shogakukan Japanese–Chinese dictionary, third edition](https://www.monokakido.jp/ja/dictionaries/cj3/index.html) is available as paid content in [Dictionaries by Monokakido](https://www.monokakido.jp/ja/dictionaries/app/), including on macOS. Both official pages are linked under “Official Japanese–Chinese dictionaries” in Dictionary and Settings. Its official distribution uses that app; no publisher-authorized Yomitan ZIP compatible with Kanyomi has been verified. Buying its app content does not make it importable here.
+The Mac app bundles **中文维基词典** for offline use. The Simplified Chinese interface installs it once at the top of the dictionary list. Use Dictionary or Settings → Dictionaries to move, disable, remove or reinstall it. English users can add it from the recommendations. Coverage is partial and community-edited. The conversion keeps entries with usable readings and simplifies Chinese glosses. See [attribution and build details](THIRD_PARTY.md).
+
+In a book, click or select text to look it up. Use the Dictionary page for manual searches. When the Chinese dictionary is first for a match, expand another source by clicking its name. The sidebar hides trailing source dates and the match count. Use the ellipsis beside the save controls to choose a mining definition when multiple definitions are available.
+
+The [Shogakukan Japanese–Chinese dictionary](https://www.monokakido.jp/ja/dictionaries/cj3/index.html) is sold separately for Monokakido’s Dictionaries app. Kanyomi does not include that edition.
 
 ## Open the beta
 
@@ -46,7 +50,7 @@ Run Anki with AnkiConnect. Set the endpoint (default `http://127.0.0.1:8765`), d
 
 ## Audio
 
-The speaker uses the configured direct audio or Yomitan JSON source. `{term}` / `{expression}` and `{reading}` are URL encoded. Local HTTP audio sources (including AnkiConnect Android sources) are supported. The waveform button uses the macOS Japanese speech voice. Audiobooks support local audio import, sequential exact matching of normalized SRT cues, playback position/rate persistence, follow-along navigation and replay. Matching reports the number of matched cues; unmatched cues still play. This beta does not yet reproduce Hoshi's fuzzy matching and sentence expansion for audio clips.
+The speaker uses the configured direct audio or Yomitan JSON source. `{term}` / `{expression}` and `{reading}` are URL encoded. Local HTTP audio sources (including AnkiConnect Android sources) are supported. Audiobooks support local audio import, sequential exact matching of normalized SRT cues, playback position/rate persistence, follow-along navigation and replay. Matching reports the number of matched cues; unmatched cues still play. This beta does not yet reproduce Hoshi's fuzzy matching and sentence expansion for audio clips.
 
 ## ッツ and Google Drive
 

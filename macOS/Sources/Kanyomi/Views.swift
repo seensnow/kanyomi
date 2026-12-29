@@ -181,7 +181,7 @@ struct ReadingView: View {
             HStack(spacing: 0) {
                 if showContents { contentsPanel.frame(width: 245); Divider() }
                 ReaderWebView(book: book).environmentObject(store)
-                if showDictionary { Divider(); DictionaryPanel().frame(width: 350) }
+                if showDictionary { Divider(); DictionaryPanel(showsSearch: false).frame(width: 350) }
             }
             Divider()
             if book.audio != nil { AudiobookBar() }
@@ -228,6 +228,7 @@ struct ReadingView: View {
     }
 }
 struct DictionaryPanel: View {
+    var showsSearch = true
     @Environment(\.locale) private var interfaceLocale
     @EnvironmentObject var store: ReaderStore
     @Environment(\.colorScheme) private var colorScheme
@@ -235,51 +236,63 @@ struct DictionaryPanel: View {
     var body: some View {
         let _ = interfaceLocale
         VStack(alignment: .leading, spacing: 0) {
-            HStack { Image(systemName: "magnifyingglass").foregroundStyle(.secondary); TextField(L("Look up Japanese"), text: $query).textFieldStyle(.plain).onSubmit { store.lookup(query) } }.padding(16)
-            Divider()
+            if showsSearch {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField(L("Look up Japanese"), text: $query).textFieldStyle(.plain).onSubmit { store.lookup(query) }
+                }.padding(16)
+                Divider()
+            }
             if let word = store.activeResult {
                 VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .top, spacing: 12) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(word.expression).font(.system(size: 26, weight: .semibold, design: .serif)).textSelection(.enabled)
-                                if word.reading != word.expression { Text(word.reading).font(.system(size: 13)).foregroundStyle(.secondary).textSelection(.enabled) }
-                            }
-                            Spacer(minLength: 0)
-                            VStack(alignment: .trailing, spacing: 8) {
-                                Button { store.playWord(word) } label: {
-                                    Label(L(store.pronunciationLoading ? "Loading…" : "Listen"), systemImage: "speaker.wave.2.fill")
-                                }.buttonStyle(.borderedProminent).tint(accent).disabled(store.pronunciationLoading).help(L("Play source audio; use Japanese speech if unavailable"))
-                                Button { store.speak(word) } label: { Label(L("Japanese voice"), systemImage: "waveform") }.font(.caption).buttonStyle(.borderless).help(L("Read aloud using the Mac's Japanese voice"))
-                            }
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(word.expression).font(.system(size: 26, weight: .semibold, design: .serif)).textSelection(.enabled)
+                            if word.reading != word.expression { Text(word.reading).font(.system(size: 13)).foregroundStyle(.secondary).textSelection(.enabled) }
                         }
-                        if !store.pronunciationStatus.isEmpty { Text(store.pronunciationStatus).font(.caption2).foregroundStyle(.secondary) }
-                        if !word.reasons.isEmpty { Text(word.reasons.joined(separator: " → ")).font(.caption).foregroundStyle(.orange) }
-                        if !word.frequencies.isEmpty {
-                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: 6) {
-                                ForEach(Array(word.frequencies.enumerated()), id: \.offset) { _, value in
-                                    Text(value).font(.caption2).foregroundStyle(accent).padding(.horizontal, 8).padding(.vertical, 4).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 5)).textSelection(.enabled)
-                                }
+                        Spacer(minLength: 0)
+                        Button { store.playWord(word) } label: {
+                            Label(L(store.pronunciationLoading ? "Loading…" : "Listen"), systemImage: "speaker.wave.2.fill")
+                        }.buttonStyle(.borderedProminent).tint(accent).disabled(store.pronunciationLoading).help(L("Play source audio; use Japanese speech if unavailable"))
+                    }
+                    if !store.pronunciationStatus.isEmpty { Text(store.pronunciationStatus).font(.caption2).foregroundStyle(.secondary) }
+                    if !word.reasons.isEmpty { Text(word.reasons.joined(separator: " → ")).font(.caption).foregroundStyle(.orange) }
+                    if !word.frequencies.isEmpty {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: 6) {
+                            ForEach(Array(word.frequencies.enumerated()), id: \.offset) { _, value in
+                                Text(value).font(.caption2).foregroundStyle(accent).padding(.horizontal, 8).padding(.vertical, 4).background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 5)).textSelection(.enabled)
                             }
                         }
-                        if store.results.count > 1 {
-                            Text(L("%d matches · Scroll for all definitions", store.results.count)).font(.caption)
-                        }
+                    }
                 }.frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true).padding(12).background(accent.opacity(0.06))
                 Divider()
-                if word.glossaries.count > 1 { Picker(L("Mining definition"), selection: $store.selectedGlossary) { ForEach(Array(word.glossaries.enumerated()), id: \.offset) { i, glossary in Text(glossary.dictionary).tag(i) } }.padding(.horizontal, 12).padding(.vertical, 8) }
                 GlossaryWebView(html: GlossaryDocument.matches(store.results), css: store.dictionaryCSS, engine: store.engine, theme: colorScheme == .dark ? "Night" : "White", onSelection: { store.popupSelectionText = $0 }, selectedMatch: store.selectedResult, onMatch: { index in
                     guard store.results.indices.contains(index), store.selectedResult != index else { return }
                     store.selectedGlossary = 0; store.popupSelectionText = ""; store.stopPronunciation(); store.selectedResult = index
                 })
                 if !store.sentence.isEmpty { Text(store.sentence).font(.caption).foregroundStyle(.secondary).lineLimit(3).textSelection(.enabled).padding(12) }
-                HStack { Button(L("Save word")) { store.mine(word, toAnki: false) }; Button(L("Add to Anki")) { store.mine(word, toAnki: true) }.buttonStyle(.borderedProminent) }.disabled(store.busy != nil).padding(12)
+                HStack {
+                    Button(L("Save word")) { store.mine(word, toAnki: false) }
+                    Button(L("Add to Anki")) { store.mine(word, toAnki: true) }.buttonStyle(.borderedProminent)
+                    if word.glossaries.count > 1 {
+                        Spacer()
+                        Menu {
+                            Picker(L("Mining definition"), selection: $store.selectedGlossary) {
+                                ForEach(Array(word.glossaries.enumerated()), id: \.offset) { i, glossary in
+                                    Text(GlossaryDocument.sourceLabel(glossary.dictionary)).tag(i)
+                                }
+                            }
+                        } label: { Label(L("Mining definition"), systemImage: "ellipsis.circle") }
+                        .labelStyle(.iconOnly).menuStyle(.borderlessButton).fixedSize().help(L("Mining definition"))
+                    }
+                }.disabled(store.busy != nil).padding(12)
                 if store.book != nil { Button { store.addBookmark(kind: "highlight") } label: { Label(L("Highlight selection"), systemImage: "highlighter") }.buttonStyle(.borderless).padding(.horizontal, 12).padding(.bottom, 12) }
             } else if !store.kanjiText.isEmpty { ScrollView { Text(store.kanjiText).textSelection(.enabled).padding(20) } }
             else {
                 VStack(spacing: 14) {
                     Image(systemName: "character.book.closed").font(.system(size: 42)).foregroundStyle(accent.opacity(0.7))
                     Text(L(store.lookupText.isEmpty ? "A word opens a world." : "No matching entries")).font(.system(size: 21, design: .serif))
-                    Text(L(store.state.dictionaries.isEmpty ? "Import a Yomitan dictionary ZIP to look up words offline, including conjugated forms." : store.lookupText.isEmpty ? "Click a word in your book, or search above." : "Try another term, or add another dictionary.")).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    Text(L(store.state.dictionaries.isEmpty ? "Import a Yomitan dictionary ZIP to look up words offline, including conjugated forms." : store.lookupText.isEmpty ? (showsSearch ? "Click a word in your book, or search above." : "Click a word in your book.") : "Try another term, or add another dictionary.")).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     if store.state.dictionaries.isEmpty { Button(L("Import dictionary…")) { store.pickDictionary() } }
                 }.padding(28).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -310,12 +323,17 @@ struct DictionaryPage: View {
     }
 }
 struct DictionaryDownloads: View {
+    @EnvironmentObject var store: ReaderStore
     @Environment(\.locale) private var interfaceLocale
     @State private var expanded = true
     var body: some View {
         let _ = interfaceLocale
         DisclosureGroup(L("Recommended dictionaries · Download"), isExpanded: $expanded) {
             VStack(alignment: .leading, spacing: 10) {
+                if !store.hasChineseDictionary {
+                    Button(L("Add offline Japanese–Chinese dictionary")) { Task { await store.installChineseDictionary() } }
+                        .disabled(store.busy != nil || store.installingChinese)
+                }
                 download("Jitendex", detail: "Japanese–English definitions and examples · Start here", url: "https://github.com/stephenmk/stephenmk.github.io/releases/latest/download/jitendex-yomitan.zip")
                 download("JMnedict", detail: "Japanese names: people and places", url: "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMnedict.zip")
                 download("KANJIDIC", detail: "Kanji meanings and readings · English", url: "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/KANJIDIC_english.zip")
