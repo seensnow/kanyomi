@@ -8,6 +8,12 @@ struct KanyomiApp: App {
     var body: some Scene {
         WindowGroup {
             MainView().environmentObject(store).environment(\.locale, AppLanguage.locale(language)).frame(minWidth: 980, minHeight: 660).preferredColorScheme(.dark).tint(ReaderPalette.accent)
+                .task(id: language) {
+                    if AppLanguage.isSimplifiedChinese(AppLanguage.locale(language).identifier),
+                       store.state.didInstallChineseDictionary != true, store.error == nil {
+                        await store.installChineseDictionary()
+                    }
+                }
                 .onOpenURL { store.importBooks([$0]) }
         }
         .defaultSize(width: 1280, height: 840)

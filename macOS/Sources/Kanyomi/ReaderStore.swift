@@ -162,6 +162,24 @@ final class ReaderStore: ObservableObject {
         let panel = NSOpenPanel(); panel.allowedContentTypes = [.zip]; panel.allowsMultipleSelection = true
         if panel.runModal() == .OK { importDictionaries(panel.urls) }
     }
+    @Published private(set) var installingChinese = false
+    var hasChineseDictionary: Bool {
+        state.dictionaries.contains { $0.title == DictionaryEngine.chineseTitle }
+    }
+    func installChineseDictionary() async {
+        guard !installingChinese, !hasChineseDictionary else { return }
+        installingChinese = true
+        defer { installingChinese = false }
+        do {
+            guard let zip = Bundle.readerResources.url(forResource: "JapaneseChinese", withExtension: "zip", subdirectory: "Resources")
+            else { throw ReaderError.message("Japanese–Chinese dictionary missing") }
+            let record = try await engine.importZip(zip, root: root)
+            state.dictionaries.insert(record, at: 0)
+            state.didInstallChineseDictionary = true
+            save()
+            await rebuildDictionaries()
+        } catch { self.error = error.localizedDescription }
+    }
     func importDictionaries(_ urls: [URL]) {
         run("Importing Yomitan dictionaries…") { [self] in
             var failures: [String] = []
@@ -217,17 +235,14 @@ final class ReaderStore: ObservableObject {
         pronunciationTask?.cancel(); pronunciationLoading = false; wordPlayer?.stop()
         speech.stopSpeaking(at: .immediate); pronunciationStatus = ""
     }
-    func speak(_ result: WordResult) {
-        pronunciationTask?.cancel(); pronunciationLoading = false; wordPlayer?.stop()
-        speech.stopSpeaking(at: .immediate)
+    private func speak(_ result: WordResult) {
         let utterance = AVSpeechUtterance(string: result.reading.isEmpty ? result.expression : result.reading)
-        guard let voice = AVSpeechSynthesisVoice(language: "ja-JP") else { pronunciationStatus = "Install a Japanese voice in macOS settings"; return }
+        guard let voice = AVSpeechSynthesisVoice(language: "ja-JP") else { pronunciationStatus = L("Install a Japanese voice in macOS settings"); return }
         utterance.voice = voice; utterance.rate = 0.45; speech.speak(utterance)
-        pronunciationStatus = "Japanese speech"
     }
     func playWord(_ result: WordResult) {
         pronunciationTask?.cancel(); wordPlayer?.stop(); speech.stopSpeaking(at: .immediate)
-        pronunciationLoading = true; pronunciationStatus = "Loading audio…"
+        pronunciationLoading = true; pronunciationStatus = ""
         let settings = preferences
         pronunciationTask = Task { [weak self] in
             do {
@@ -236,11 +251,10 @@ final class ReaderStore: ObservableObject {
                 try Task.checkCancellation()
                 let player = try AVAudioPlayer(data: audio.data)
                 guard player.prepareToPlay(), player.play() else { throw ReaderError.message("Audio could not be played") }
-                self?.wordPlayer = player; self?.pronunciationStatus = "Source audio"
+                self?.wordPlayer = player
             } catch {
                 guard !Task.isCancelled else { return }
                 self?.speak(result)
-                if self?.pronunciationStatus == "Japanese speech" { self?.pronunciationStatus = "Audio unavailable · Japanese speech" }
             }
             self?.pronunciationLoading = false
         }

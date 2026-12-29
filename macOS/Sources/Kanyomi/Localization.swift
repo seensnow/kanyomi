@@ -6,11 +6,16 @@ enum AppLanguage {
         if choice != "system" { return Locale(identifier: choice) }
         return Locale(identifier: preferred.first ?? "en")
     }
-    static func text(_ key: String, language: String) -> String {
+    static func isSimplifiedChinese(_ language: String) -> Bool {
         let language = language.replacingOccurrences(of: "_", with: "-")
-        return language.hasPrefix("zh") && !language.hasPrefix("zh-Hant") && !language.hasPrefix("zh-TW") && !language.hasPrefix("zh-HK") ? (simplifiedChinese[key] ?? key) : key
+        return language.hasPrefix("zh") && !language.hasPrefix("zh-Hant") && !language.hasPrefix("zh-TW") && !language.hasPrefix("zh-HK")
+    }
+    static func text(_ key: String, language: String) -> String {
+        isSimplifiedChinese(language) ? (simplifiedChinese[key] ?? key) : key
     }
     static let simplifiedChinese: [String: String] = [
+        "Click a word in your book.": "点击书中的词语查看释义。",
+        "Add offline Japanese–Chinese dictionary": "添加离线日中词典（中文维基词典）",
         "%d saved": "已保存 %d 个",
         "Add word…": "添加单词…",
         "Word": "单词",
@@ -28,7 +33,6 @@ enum AppLanguage {
         "Delay": "延迟",
         "Choose a remote book": "选择远程书籍",
 
-        "%d matches · Scroll for all definitions": "共 %d 条匹配 · 向下滚动查看全部释义",
         "30 days": "30 天",
         "7 days": "7 天",
         "90 days": "90 天",
@@ -109,10 +113,10 @@ enum AppLanguage {
         "Import font…": "导入字体…",
         "Import progress…": "导入进度…",
         "Inspired by Hoshi Reader. Offline dictionary lookup uses its hoshidicts engine, including Yomitan's Japanese deinflection rules. This is an independent GPL-3.0 application.": "灵感来自 Hoshi Reader。离线查词使用其 hoshidicts 引擎及 Yomitan 日语变形还原规则。这是一款独立的 GPL-3.0 应用。",
+        "Install a Japanese voice in macOS settings": "请在 macOS 系统设置中安装日语语音。",
         "Installed dictionaries": "已安装的词典",
         "Interface language": "界面语言",
         "Japanese names: people and places": "日语人名与地名",
-        "Japanese voice": "日语语音",
         "Japanese–English definitions and examples · Start here": "日英释义和例句 · 推荐入门",
         "Jitendex website": "Jitendex 网站",
         "Kanji meanings and readings · English": "汉字释义和读音 · 英文",
@@ -156,7 +160,6 @@ enum AppLanguage {
         "Push selected book to ッツ": "将所选书籍上传到 ッツ",
         "READING TIME": "阅读时间",
         "Read": "阅读",
-        "Read aloud using the Mac's Japanese voice": "使用 Mac 的日语语音朗读",
         "Reading": "阅读",
         "Reading appearance": "阅读外观",
         "Reading minutes": "阅读分钟数",

@@ -9,6 +9,32 @@ final class ReaderTests {
     init() throws { root = FileManager.default.temporaryDirectory.appendingPathComponent("KanyomiTests-\(UUID())"); try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true) }
     deinit { try? FileManager.default.removeItem(at: root) }
     func sample(_ name: String, ext: String) -> URL { Bundle.module.url(forResource: name, withExtension: ext, subdirectory: "Resources")! }
+    @Test @MainActor func bundledChineseLookup() async throws {
+        let store = ReaderStore(root: root, startTimer: false)
+        let english = try await store.engine.importZip(sample("SampleDictionary", ext: "zip"), root: root)
+        store.state.dictionaries = [english]
+        await store.installChineseDictionary()
+        await store.installChineseDictionary()
+        #expect(store.error == nil)
+        #expect(store.state.dictionaries.map(\.title) == [DictionaryEngine.chineseTitle, english.title])
+        let results = await store.engine.search("仲のいい者同士", scanLength: 12)
+        let first = try #require(results.first)
+        #expect(first.expression == "仲のいい")
+        #expect(first.reading == "なかのいい")
+        #expect(first.glossaries.first?.plain.contains("关系好") == true)
+        let lesson = await store.engine.search("授業", scanLength: 12)
+        #expect(lesson.contains { $0.reading == "じゅぎょう" && $0.glossaries.first?.plain.contains("授课") == true })
+        let verbs = await store.engine.search("食べました", scanLength: 12)
+        let verb = try #require(verbs.first { $0.expression == "食べる" })
+        #expect(verb.glossaries.first?.plain.contains("吃") == true)
+        #expect(verb.glossaries.last?.dictionary == english.title)
+        let html = GlossaryDocument.entries(verb)
+        #expect(html.contains("open><summary>中文维基词典</summary>"))
+        #expect(html.contains(#"data-dictionary="\#(english.title)"><summary>"#))
+        let restored = ReaderStore(root: root, startTimer: false)
+        #expect(restored.state.didInstallChineseDictionary == true)
+        #expect(restored.hasChineseDictionary)
+    }
     @Test func testEPUB3RubyNavigationAndAssets() throws {
         let b = try EPUBImporter.load(sample("Sample", ext: "epub"), root: root)
         XCTAssertEqual(b.title, "雨の日の喫茶店"); XCTAssertEqual(b.author, "Kanyomi sample")

@@ -2,6 +2,7 @@ import Foundation
 import CHoshiDicts
 
 actor DictionaryEngine {
+    static let chineseTitle = "中文维基词典"
     private var query: OpaquePointer?
     private var deinflector: OpaquePointer?
     private var lookup: OpaquePointer?

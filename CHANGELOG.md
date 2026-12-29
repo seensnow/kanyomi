@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · macOS lookup
+
+- Simplify the reading sidebar to one Listen button with automatic Japanese speech fallback. Keep search on the Dictionary page, remove the match-count hint, hide trailing source dates and move the mining definition picker into the save row menu.
+- Bundle 93,324 spelling and reading pairs from a simplified, supplemented Chinese Wiktionary subset. Install once at first priority for the Simplified Chinese interface. Other sources initially collapse where Chinese is first. Users can reorder, disable, remove or reinstall the dictionary. Coverage is partial.
+- All 32 macOS tests passed, including 仲のいい, 授業, conjugated 食べました, source order and date labels. Release packaging, ad-hoc signature verification and bundled ZIP comparison passed. Live audio providers were not tested. Version remains 0.1.0-beta.7.
+
 ## Unreleased · Library design
 
 - Refresh the web, Mac and iPhone shelves with serif titles, a vermilion seal and landscape bindings for missing cover art. Short Han and kana titles use vertical slips. Keep EPUB contents, reading preferences and version labels unchanged.

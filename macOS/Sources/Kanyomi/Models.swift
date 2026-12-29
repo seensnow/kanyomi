@@ -135,6 +135,7 @@ struct LibraryState: Codable {
     var passages: [SavedPassage] = []
     var days: [ReadingDay] = []
     var dictionaries: [DictionaryRecord] = []
+    var didInstallChineseDictionary: Bool?
     var words: [MinedWord] = []
     var preferences = Preferences()
 }

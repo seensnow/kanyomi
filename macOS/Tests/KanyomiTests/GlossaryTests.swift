@@ -29,6 +29,11 @@ struct GlossaryTests {
         #expect(attributes.contains("data-sc見出=\"雨\""))
         #expect(!attributes.contains("onclick"))
     }
+    @Test func sourceLabelsHideOnlyTrailingDates() {
+        #expect(GlossaryDocument.sourceLabel("Jitendex.org [2026-10-03]") == "Jitendex.org")
+        #expect(GlossaryDocument.sourceLabel("Names [JP]") == "Names [JP]")
+        #expect(GlossaryDocument.sourceLabel("[2026-10-03]") == "[2026-10-03]")
+    }
     @Test func repeatedSourcesGroupWithoutChangingMiningIndices() {
         let word = WordResult(expression: "学", reading: "がく", matched: "学", reasons: [], glossaries: [
             Glossary(dictionary: "Names", json: "1", html: "あきら | ゆたか", plain: "names", definitionTags: ["unclass"]),
